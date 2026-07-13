@@ -1,6 +1,6 @@
 ---
 name: doc-product
-description: Generate public operator docs for Fitness360 → cloud/docs/product/
+description: Generate public operator docs for Fitness360 → Mintlify MDX in cloud/product-docs/
 always: false
 ---
 
@@ -12,10 +12,9 @@ always: false
 
 1. Open [doc-product/SKILL.md](../doc-product/SKILL.md) — mandatory
 2. Product code at `../product` (workspace) or `vendor/product` (from cloud clone)
-3. Write targets in **`gymkhana-cloud`** repo: `docs/product/*.md`
+3. Write targets in **`gymkhana-cloud`** repo: `product-docs/*.mdx` and `docs.json`
 
 ```bash
-# Verify product checkout
 node -p "require('../product/package.json').name"   # → fitness360
 ```
 
@@ -24,20 +23,43 @@ node -p "require('../product/package.json').name"   # → fitness360
 ### `/doc-product outline`
 
 1. List every `product/src/app/dashboard/**/page.tsx` with one-line purpose
-2. Draft `cloud/docs/product/README.md` TOC with links to planned files
+2. Draft planned pages in `cloud/product-docs/index.mdx` Card grid
 3. Flag WIP/deprecated/admin-only pages — do not write prose yet
 
 ### `/doc-product` (full generate)
 
 1. Complete research checklist (`cloud/docs/internal/DOCUMENTATION_PROMPT_INTERNAL.md`)
-2. Write or update `01-getting-started.md` through `06-faq.md`
-3. Extend `whatsapp-lifecycle-templates.md` only where the code diverges from existing guide
+2. Write or update MDX in `cloud/product-docs/` (or legacy `.md` + migrate script)
+3. Sync `cloud/docs.json` navigation and redirects
 4. Update `SOURCES_APPENDIX.md` (internal) with file paths per section
-5. Remind human to wire `DocsLayout.tsx` and open PR on `docs/*` branch
+5. Run `node scripts/migrate-product-docs-to-mdx.mjs` if editing legacy `.md`
 
 ### `/doc-product section <name>`
 
-Regenerate a single file (e.g. `renewals` → `03-renewals-retention.md`).
+Regenerate a single guide (e.g. `renewals` → `renewals-retention.mdx`).
+
+## Mintlify component cheat sheet
+
+```mdx
+---
+title: "Guide title"
+description: "One-line summary for search and SEO"
+---
+
+<Info>
+  **Persona:** …  
+  **Entry:** [link](/docs)  
+  **Exit:** [next guide](/docs/slug)
+</Info>
+
+<Note>Operational tip.</Note>
+<Warning>Something can go wrong.</Warning>
+<Check>**Admin only.** Restricted action.</Check>
+
+<Frame caption="UI step">
+  ![caption](/images/docs/screenshots/slug.png)
+</Frame>
+```
 
 ## Completion gates
 
@@ -45,12 +67,13 @@ Regenerate a single file (e.g. `renewals` → `03-renewals-retention.md`).
 - [ ] ADMIN vs Employee matrix matches `app-sidebar.tsx` + `rbac/account-roles.ts`
 - [ ] WhatsApp: automated vs manual + OSS gaps stated
 - [ ] FEATURE_PARITY cross-checked for documented features
-- [ ] Human notified to register new `/docs/*` routes in cloud
+- [ ] `docs.json` navigation includes new pages
+- [ ] Redirects added for any renamed slugs
+- [ ] Links use `/docs/<slug>` (not `/docs/guides/<slug>`)
 
 ## Install this skill
 
 ```bash
 npx skills add gymkhana-fitness-360/gymkhana-skills@doc-product -y
-# or local:
 npx skills add ../gymkhana-skills -s doc-product -y
 ```

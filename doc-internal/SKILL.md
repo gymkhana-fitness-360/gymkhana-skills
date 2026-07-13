@@ -1,6 +1,6 @@
 ---
 name: doc-internal
-version: "1.0.0"
+version: "1.1.0"
 description: >-
   Internal maintainer documentation workflow — research product/, update SOURCES_APPENDIX,
   sync FEATURE_PARITY, and orchestrate /update-docs across cloud + product repos.
@@ -25,10 +25,10 @@ Use for:
 
 | Skill / prompt | Audience | Repos | Public URL |
 |----------------|----------|-------|------------|
-| `doc-product` | Gym staff | `cloud/docs/product/` | `www.gymkhana.fit/docs` |
-| `DOCUMENTATION_PROMPT_DEVELOPER.md` | Self-hosters / integrators | `cloud/docs/` | `/developers` |
+| `doc-product` | Gym staff | `cloud/product-docs/*.mdx` | `www.gymkhana.fit/docs` (Mintlify) |
+| `DOCUMENTATION_PROMPT_DEVELOPER.md` | Self-hosters / integrators | `cloud/src/components/developers/` | `/developers` |
 | **doc-internal** (this) | Maintainers | `cloud/docs/internal/` | Never |
-| CONTRIBUTING + ADRs | OSS contributors | `product/docs/` | GitHub |
+| CONTRIBUTING + ADRs | OSS contributors | `product/docs/` | GitHub + `/docs/architecture` |
 
 ---
 
@@ -36,7 +36,9 @@ Use for:
 
 - Research checklist: `cloud/docs/internal/DOCUMENTATION_PROMPT_INTERNAL.md`
 - File path appendix: `cloud/docs/internal/SOURCES_APPENDIX.md`
-- Site manifest (personas, prev/next): `cloud/src/data/docs/product-guides.ts`
+- Site manifest: `cloud/docs.json` (navigation, redirects, branding)
+- Mintlify setup: `cloud/docs/MINTLIFY_SETUP.md`
+- Developers search index: `cloud/src/data/developers/search-index.generated.ts`
 - Deploy: merge to `gymkhana-cloud` `main` → `deploy-production.yml` → Vercel
 
 ---
@@ -46,11 +48,12 @@ Use for:
 When the user runs **`/update-docs`**, follow [commands/update-docs.md](../commands/update-docs.md) end-to-end:
 
 1. Research `product/` (dashboard routes, domains, FEATURE_PARITY)
-2. Regenerate operator markdown via `doc-product` rules
-3. Update website wiring (`product-guides.ts`, `ProductDocsSection`, guide routes)
-4. Update internal appendix + parity rows if features changed
-5. Branch `docs/update-docs-YYYYMMDD` in **cloud**, open PR
-6. Optional: PR in **product** for FEATURE_PARITY only
+2. Regenerate operator MDX via `doc-product` rules
+3. Sync `docs.json` navigation + redirects + hub Cards
+4. Run `npm run build:search-index` if developer sections changed
+5. Update internal appendix + parity rows if features changed
+6. Branch `docs/update-docs-YYYYMMDD` in **cloud**, open PR
+7. Optional: PR in **product** for FEATURE_PARITY only
 
 **Do not** commit secrets, `.env`, or internal-only paths into operator copy.
 
@@ -60,11 +63,13 @@ When the user runs **`/update-docs`**, follow [commands/update-docs.md](../comma
 
 ### `audit`
 
-Compare `cloud/docs/product/*.md` against current `product/src/app/dashboard/**` and `app-sidebar.tsx`. Report:
+Compare `cloud/product-docs/*.mdx` (and legacy `docs/product/*.md`) against `product/src/app/dashboard/**` and `app-sidebar.tsx`. Report:
 - Missing dashboard pages
 - Stale GymFlo / OpenWA references
 - Admin-only features documented as employee-accessible
-- Screenshots referenced but missing in `cloud/public/docs/screenshots/`
+- Screenshots referenced but missing in `cloud/images/docs/screenshots/`
+- `docs.json` navigation missing new pages
+- Redirect coverage for renamed slugs (`/docs/guides/*` → `/docs/*`)
 
 ### `sync-parity`
 
@@ -80,6 +85,6 @@ Refresh `SOURCES_APPENDIX.md` with file paths touched during the update-docs pas
 
 | Command | Skill |
 |---------|-------|
-| `/doc-product` | Operator content generation |
-| `/update-docs` | Full sync: markdown + site + PR (uses both skills) |
+| `/doc-product` | Operator MDX content generation |
+| `/update-docs` | Full sync: MDX + docs.json + PR (uses both skills) |
 | `/doc-internal audit` | Accuracy audit only |
