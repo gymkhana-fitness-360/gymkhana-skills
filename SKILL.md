@@ -4,7 +4,7 @@ version: "1.0.0"
 description: >-
   Self-hosted Fitness360 enforcement skill — slash commands /dev-setup, /dev-fix, /dev-validate,
   /dev-debug, /dev-learn, /dev-new-api, /dev-new-dashboard. Product/self-host only.
-compatibility: "Node >= 20.9, PostgreSQL, Fitness360 repo (package.json name: fitness360)"
+compatibility: "Node >= 24, PostgreSQL, Fitness360 repo (package.json name: fitness360)"
 argument-hint: "[dev-setup|dev-fix|dev-validate|dev-debug|dev-learn|dev-new-api|dev-new-dashboard]"
 allowed-tools: "shell read write strreplace glob grep"
 ---
@@ -52,7 +52,7 @@ Full logic: [rules/prerequisites-check.mdc](rules/prerequisites-check.mdc)
 
 ```bash
 node -p "require('./package.json').name"   # → fitness360
-node --version                               # → >= v20.9
+node --version                               # → >= v24
 test -f .env
 ```
 
@@ -61,7 +61,7 @@ Then `/dev-debug` if env exists.
 | Condition | Action |
 |-----------|--------|
 | Not in Fitness360 repo | STOP → `/dev-setup` |
-| Node < 20.9 | STOP → nvm use 20 |
+| Node < 24 | STOP → nvm use 24 |
 | `.env` missing | STOP → `/dev-setup` |
 | Debug failures | STOP → fix before coding |
 
