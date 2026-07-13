@@ -32,13 +32,22 @@ Run `/dev-*` slash commands from a **Fitness360 product repo** checkout (`packag
 |-------|---------|---------|
 | `dev` | `npx skills add gymkhana-fitness-360/gymkhana-skills@dev -y` | OSS development (`/dev-*`) |
 | `doc-product` | `npx skills add gymkhana-fitness-360/gymkhana-skills@doc-product -y` | Public operator docs → `cloud/docs/product/` |
+| `doc-internal` | Same repo, `doc-internal/SKILL.md` | Maintainer audit, parity, appendix (team only) |
+
+### Documentation commands
+
+| Command | What it does |
+|---------|----------------|
+| `/doc-product` | Generate or refresh operator markdown |
+| `/update-docs` | Full sync: MD + `product-guides.ts` + hub + PR + deploy checklist |
 
 ## Structure
 
 ```
 SKILL.md              # dev skill entry (name: dev)
-doc-product/SKILL.md  # operator documentation generation
-commands/             # /dev-* and /doc-product workflows
+doc-product/SKILL.md  # external operator documentation
+doc-internal/SKILL.md # internal maintainer workflow
+commands/             # /dev-*, /doc-product, /update-docs
 rules/                # always-on constraints
 references/           # architecture, playbooks
 scripts/              # validate, debug, learner (run in product cwd)
