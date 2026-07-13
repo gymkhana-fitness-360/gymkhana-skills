@@ -12,8 +12,8 @@ argument-hint: "[--quick]"
 ## Execute
 
 ```bash
-tsx skills/scripts/validate.ts
-tsx skills/scripts/validate.ts --quick
+npm run dev:validate
+npm run dev:validate:quick
 ```
 
 ## Completion gates — ZERO TOLERANCE

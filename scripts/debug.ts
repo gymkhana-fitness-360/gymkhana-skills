@@ -85,7 +85,7 @@ function checkTools() {
 function checkEnv() {
   const envPath = path.join(REPO_ROOT, ".env");
   if (!fs.existsSync(envPath)) {
-    add(".env file", "fail", "missing — run npx @fitness360/cli init --here");
+    add(".env file", "fail", "missing — run npm run fitness360:init");
     return;
   }
   add(".env file", "pass");

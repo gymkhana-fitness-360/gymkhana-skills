@@ -11,8 +11,8 @@ always: false
 ## Execute
 
 ```bash
-tsx skills/scripts/debug.ts
-tsx skills/scripts/debug.ts --deep    # + typecheck & lint
+npx tsx ../gymkhana-skills/scripts/debug.ts
+npx tsx ../gymkhana-skills/scripts/debug.ts --deep    # + typecheck & lint
 ```
 
 ## What it checks
@@ -33,4 +33,4 @@ Exit code **1** when any check fails.
 ## Related
 
 - `/dev-setup` — first-time install
-- `./skills/scripts/doctor.sh` — CLI toolchain only
+- `bash ../gymkhana-skills/scripts/doctor.sh` — CLI toolchain only
