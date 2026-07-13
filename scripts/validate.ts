@@ -68,7 +68,23 @@ function main() {
   if (!QUICK) {
     const tests = run("npm run test:ci");
     record("G6", "Unit tests (CI)", "npm run test:ci", tests.ok);
+  } else {
+    gates.push({ id: "G6", name: "Unit tests", cmd: "", status: "skip" });
+  }
 
+  const openapi = run("npm run openapi:check");
+  record("G9", "OpenAPI freshness", "npm run openapi:check", openapi.ok);
+
+  const apiAudit = run("npm run audit:api-routes:check");
+  record("G10", "API route audit", "npm run audit:api-routes:check", apiAudit.ok);
+
+  const gf = run("npm run audit:grandfather-shrink");
+  record("G11", "Grandfather shrink", "npm run audit:grandfather-shrink", gf.ok);
+
+  const routeLines = run("npm run audit:route-line-limit");
+  record("G12", "Route line limit", "npm run audit:route-line-limit", routeLines.ok);
+
+  if (!QUICK) {
     console.log("○ G7 Schema — manual if prisma/schema changed (npx prisma migrate deploy)");
     console.log("○ G8 Smoke E2E — run npm run test:e2e:smoke if dashboard/auth changed");
     gates.push({ id: "G7", name: "Schema migration", cmd: "manual", status: "skip" });

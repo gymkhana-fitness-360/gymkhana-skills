@@ -301,7 +301,7 @@ function main() {
   /dev-learn list [--limit 20]
   /dev-learn summarize
 
-Agent executes: tsx skills/scripts/learner.ts <mode> [options]`);
+Agent executes: npx tsx ../gymkhana-skills/scripts/learner.ts <mode> [options]`);
     return;
   }
 

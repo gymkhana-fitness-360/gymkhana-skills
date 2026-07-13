@@ -9,7 +9,7 @@ argument-hint: "[capture|from-git|auto|list|summarize]"
 
 **Usage:** `/dev-learn <mode> [options]`
 
-Storage: `skills/learnings/captured.jsonl` + `skills/learnings/LEARNINGS.md`
+Storage: `gymkhana-skills/learnings/captured.jsonl` + `gymkhana-skills/learnings/LEARNINGS.md` (sibling repo to `product/`)
 
 ## Modes
 
@@ -69,4 +69,4 @@ bash ../gymkhana-skills/scripts/install-learn-hook.sh
 
 1. Read `skills/SKILL.md` before implementing
 2. On deviation → `/dev-learn capture` or `/dev-learn auto --staged`
-3. Before similar work → skim `skills/learnings/LEARNINGS.md`
+3. Before similar work → skim `gymkhana-skills/learnings/LEARNINGS.md`
