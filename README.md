@@ -26,15 +26,23 @@ Run `/dev-*` slash commands from a **Fitness360 product repo** checkout (`packag
 | Agent enforcement (`/dev-setup`, `/dev-validate`, rules) | Application code, APIs, dashboard |
 | Playbooks and architecture reference for agents | `docs/adr/`, `docs/DEVELOPMENT.md` |
 
+## Skills
+
+| Skill | Install | Purpose |
+|-------|---------|---------|
+| `dev` | `npx skills add gymkhana-fitness-360/gymkhana-skills@dev -y` | OSS development (`/dev-*`) |
+| `doc-product` | `npx skills add gymkhana-fitness-360/gymkhana-skills@doc-product -y` | Public operator docs → `cloud/docs/product/` |
+
 ## Structure
 
 ```
-SKILL.md          # skill entry (name: dev)
-commands/         # /dev-* workflows
-rules/            # always-on constraints
-references/       # architecture, playbooks
-scripts/          # validate, debug, learner (run in product cwd)
-learnings/        # captured deviations
+SKILL.md              # dev skill entry (name: dev)
+doc-product/SKILL.md  # operator documentation generation
+commands/             # /dev-* and /doc-product workflows
+rules/                # always-on constraints
+references/           # architecture, playbooks
+scripts/              # validate, debug, learner (run in product cwd)
+learnings/            # captured deviations
 ```
 
 ## License
