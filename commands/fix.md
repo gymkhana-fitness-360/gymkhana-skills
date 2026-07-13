@@ -17,7 +17,7 @@ Follow [rules/prerequisites-check.mdc](../rules/prerequisites-check.mdc). STOP i
 Run `/dev-validate` and capture failing categories.
 
 ```bash
-tsx skills/scripts/validate.ts
+npm run dev:validate
 ```
 
 ## Step 3: Fix by priority

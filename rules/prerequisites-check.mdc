@@ -16,7 +16,7 @@ pwd                                        # should be repo root, not a subfolde
 
 | Result | Action |
 |--------|--------|
-| Not `fitness360` | STOP — `cd` to clone root or run `npx @fitness360/cli init --here` |
+| Not `fitness360` | STOP — `cd` to clone root or run `npm run fitness360:init` |
 | Path contains spaces | WARN — prefer path without spaces (Next.js resolution issues) |
 
 ## Step 2: Toolchain
@@ -47,7 +47,7 @@ Required keys in `.env`:
 
 | Result | Action |
 |--------|--------|
-| `.env` missing | Run `npx @fitness360/cli init --here` or copy `.env.example` |
+| `.env` missing | Run `npm run fitness360:init` or copy `.env.example` |
 | Missing required keys | Regenerate secrets via CLI init or `openssl rand -base64 32` |
 
 ## Step 4: Database

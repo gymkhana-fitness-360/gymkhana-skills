@@ -13,14 +13,15 @@ Run from repo root.
 ## Step 1: Install
 
 ```bash
-npx @fitness360/cli              # clone → .env → docker postgres → npm ci → migrate → seed
-npx @fitness360/cli init --here  # same, in existing clone
+npm run fitness360:init   # clone root: packages/cli — .env → postgres → migrate → seed
+npm run fitness360:init   # existing clone (same command)
 ```
 
 ## Step 2: Verify toolchain
 
 ```bash
-./skills/scripts/doctor.sh
+npm run dev:validate -- --quick
+bash ../gymkhana-skills/scripts/doctor.sh
 ```
 
 Or: `/dev-debug` for full environment check.

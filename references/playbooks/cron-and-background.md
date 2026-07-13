@@ -56,11 +56,11 @@ Prefer bundling into `/api/cron/unified` when Vercel cron slot count is limited.
 
 | Job | Route / function |
 |-----|------------------|
-| Unified daily | `/api/cron/unified` |
-| Daily stats | `/api/cron/refresh-daily-stats` |
+| **Production cron** | `GET /api/cron/unified` only |
 | Lifecycle maintenance | `inngest/lifecycle-cron-functions.ts` |
-| DB backup stub | `/api/cron/db-backup` |
-| Overdue report | `/api/cron/daily-overdue-report` |
+| Legacy standalone `/api/cron/*` (except unified) | **410 Gone** — do not call |
+
+Unified task order (see `product/src/domains/platform/cron-tasks.ts`): membership status → overdue resolve → stale inactive → operating hours → admin tasks + daily stats → overdue report → db backup.
 
 ## Checklist
 

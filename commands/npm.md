@@ -5,10 +5,9 @@ All commands from repo root unless noted.
 ## Local setup & run
 
 ```bash
-npx @fitness360/cli                    # full install (clone or use --here)
-npx @fitness360/cli init --here
-npm run fitness360:init                # alias: node packages/cli/bin/fitness360.js init --here
+npm run fitness360:init                # packages/cli — .env → postgres → migrate → seed
 node packages/cli/bin/fitness360.js doctor
+```
 
 docker compose up -d postgres          # Postgres only
 docker compose down
@@ -47,6 +46,8 @@ npm run validate:ts
 npm run validate:db
 npm run validate:json
 npm run validate:verbose
+npm run dev:validate
+npm run dev:validate:quick
 npm run validate:business-rules
 ```
 
@@ -114,13 +115,13 @@ npm run mcp:server
 
 ## Dev skill slash commands
 
-Skill commands are **`/dev-*` only** — see `commands/*.md`. Agent runs `tsx skills/scripts/*.ts` under the hood.
+Skill commands are **`/dev-*` only** — see `commands/*.md`. From the product repo use `npm run dev:validate` or `npx tsx ../gymkhana-skills/scripts/*.ts`.
 
 | Slash command | Script |
 |---------------|--------|
-| `/dev-debug` | `tsx skills/scripts/debug.ts` |
-| `/dev-validate` | `tsx skills/scripts/validate.ts` |
-| `/dev-learn` | `tsx skills/scripts/learner.ts` |
+| `/dev-debug` | `npx tsx ../gymkhana-skills/scripts/debug.ts` |
+| `/dev-validate` | `npm run dev:validate` |
+| `/dev-learn` | `npx tsx ../gymkhana-skills/scripts/learner.ts` |
 
 Not skill commands — repo tooling invoked by `/dev-validate`:
 

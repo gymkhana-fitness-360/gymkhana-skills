@@ -9,7 +9,7 @@ description: Auto-fix loop for typecheck, lint, and skill audits — up to 6 ite
 
 ## Auto-fix loop (max 6 iterations)
 
-1. Run `/dev-validate` (or `/dev-validate --quick` mid-task) — agent executes `tsx skills/scripts/validate.ts`
+1. Run `/dev-validate` (or `/dev-validate --quick` mid-task) — agent runs `npm run dev:validate`
 2. Parse failures by category: typecheck | lint | tenant | zod | tests
 3. Fix highest-priority category first
 4. Re-run validation
