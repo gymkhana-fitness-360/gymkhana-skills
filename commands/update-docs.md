@@ -72,12 +72,26 @@ Keep these files in sync with markdown:
 
 | File | Purpose |
 |------|---------|
-| `src/data/docs/product-guides.ts` | **Canonical manifest** — slugs, personas, prev/next, learning paths |
-| `src/components/docs/ProductGuideFromFile.tsx` | Loads MD + header + footer nav |
-| `src/components/docs/ProductGuideNav.tsx` | Previous / next / exit links |
+| `src/data/docs/product-guides.ts` | **Canonical manifest** — slugs, personas, prev/next, `DOC_SIDEBAR_SECTIONS` |
+| `src/components/docs/DocGuidePage.tsx` | GitBook-style shell: breadcrumbs, TOC, prev/next |
+| `src/components/docs/ProductGuideFromFile.tsx` | Loads MD into `DocGuidePage` |
+| `src/lib/docs/markdown-structure.ts` | TOC extraction, heading ids, reading time |
+| `src/components/docs/index.ts` | Reusable component catalog |
 | `src/components/developers/sections/ProductDocsSection.tsx` | Hub — persona paths + guide index |
-| `src/components/docs/DocsLayout.tsx` | Sidebar `DOC_LINKS` (operator only) |
+| `src/components/docs/DocsLayout.tsx` | Left sidebar from `DOC_SIDEBAR_SECTIONS` |
 | `src/app/docs/guides/[slug]/page.tsx` | Static routes from manifest |
+
+### Reusable doc components (do not duplicate in pages)
+
+| Component | Role |
+|-----------|------|
+| `DocGuidePage` | Page wrapper |
+| `DocBreadcrumbs` | Docs → chapter trail |
+| `DocTableOfContents` | Sticky right nav (h2/h3, scroll spy) |
+| `DocMobileTableOfContents` | Collapsible TOC on mobile |
+| `DocPrevNext` | Previous / next chapter |
+| `DocPersonaBanner` | Persona + min read |
+| `ProductMarkdown` | Markdown body (`##` / `###` get anchor ids) |
 
 ### Persona learning paths (in `product-guides.ts`)
 
