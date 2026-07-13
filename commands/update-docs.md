@@ -108,6 +108,13 @@ cd cloud
 npm run build:search-index
 ```
 
+After updating `product/docs/releases.json`:
+
+```bash
+cd cloud
+npm run sync:releases
+```
+
 ---
 
 ## Step 6 — Internal + product sync
@@ -116,7 +123,8 @@ npm run build:search-index
 |------|------|------|
 | cloud | `docs/internal/SOURCES_APPENDIX.md` | New code paths referenced |
 | product | `docs/FEATURE_PARITY.md` | New GA features documented |
-| cloud | `product-docs/whats-new.mdx` | User-facing release notes |
+| cloud | `product-docs/whats-new.mdx` | User-facing release notes (run `npm run sync:releases`) |
+| product | `docs/releases.json` | Structured manifest — source for portal + GitHub release validation |
 
 ---
 
