@@ -19,7 +19,7 @@ tsx skills/scripts/debug.ts --deep    # + typecheck & lint
 
 | Check | Pass | Fail / warn |
 |-------|------|-------------|
-| Node >= 20.9 | ✓ | ✗ |
+| Node >= 24 | ✓ | ✗ |
 | npm, git, docker | ✓ / ⚠ | ✗ npm |
 | `.env` + required vars | ✓ | ✗ missing `DATABASE_URL`, `NEXTAUTH_*` |
 | Postgres container | ✓ `fitness360-pg` | ⚠ not running |

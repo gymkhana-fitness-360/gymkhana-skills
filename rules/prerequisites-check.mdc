@@ -22,13 +22,13 @@ pwd                                        # should be repo root, not a subfolde
 ## Step 2: Toolchain
 
 ```bash
-node --version    # >= v20.9.0
+node --version    # >= v24.0.0
 npm --version     # >= 10
 ```
 
 | Result | Action |
 |--------|--------|
-| Node < 20.9 | STOP — use nvm: `nvm install 20 && nvm use 20` |
+| Node < 24 | STOP — use nvm: `nvm install 24 && nvm use 24` |
 | npm missing | STOP |
 
 ## Step 3: Environment file

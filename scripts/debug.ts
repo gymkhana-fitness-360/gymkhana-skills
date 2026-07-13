@@ -72,8 +72,8 @@ function portOpen(port: number): Promise<boolean> {
 function checkNode() {
   const major = Number(process.version.slice(1).split(".")[0]);
   const minor = Number(process.version.slice(1).split(".")[1] ?? 0);
-  const ok = major > 20 || (major === 20 && minor >= 9);
-  add("Node.js >= 20.9", ok ? "pass" : "fail", process.version);
+  const ok = major >= 24;
+  add("Node.js >= 24", ok ? "pass" : "fail", process.version);
 }
 
 function checkTools() {

@@ -20,7 +20,7 @@ tsx skills/scripts/validate.ts --quick
 
 | Gate | Check | Underlying (invoked by script) |
 |------|-------|--------------------------------|
-| **G1 – Environment** | Node 20.9+, `.env` | `/dev-debug` |
+| **G1 – Environment** | Node 24+, `.env` | `/dev-debug` |
 | **G2 – TypeScript** | Zero TS errors | `npm run typecheck` |
 | **G3 – Tenant P0** | No cross-tenant leaks | `npm run audit:tenant-scope:p0` |
 | **G4 – Mutating Zod** | Schemas on mutating routes | `npm run audit:mutating-zod` |
