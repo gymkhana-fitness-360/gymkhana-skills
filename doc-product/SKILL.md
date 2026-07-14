@@ -1,9 +1,9 @@
 ---
 name: doc-product
-version: "1.1.0"
+version: "2.1.0"
 description: >-
   Generate public operator documentation for Fitness360 — gym owners, managers, and front-desk staff.
-  Slash commands: /doc-product (content), /update-docs (full site sync). Output: gymkhana-cloud docs/product/.
+  Slash commands: /doc-product (content), /update-docs (full site sync). Output: cloud/docs/product/*.md
 compatibility: "Fitness360 product repo (../product or vendor/product); gymkhana-cloud for publishing"
 argument-hint: "[generate|outline|section <name>]"
 allowed-tools: "shell read write strreplace glob grep"
@@ -13,11 +13,13 @@ allowed-tools: "shell read write strreplace glob grep"
 
 Generate **public-facing product documentation** for gym owners, managers, and front-desk staff who use the Fitness360 dashboard daily.
 
+**Published on** `www.gymkhana.fit/docs` via the **custom Next.js docs portal** (Mintlify-*style* UI — not the Mintlify SaaS platform).
+
 **Out of scope:** Inngest internals, env var lists, file paths in operator copy, contributor ADRs, API reference, internal runbooks, GymFlo legacy naming, OpenWA, WIP MCP/integrator APIs.
 
 **Companion skills / prompts:**
-- **Full site sync:** [commands/update-docs.md](../commands/update-docs.md) — markdown + `product-guides.ts` + PR + deploy
-- **Internal maintainer:** [doc-internal/SKILL.md](../doc-internal/SKILL.md)
+- **Full site sync:** [commands/update-docs.md](../commands/update-docs.md)
+- **Internal maintainer:** `.agents/skills/doc-internal/SKILL.md` (workspace local — not in this repo)
 - Developer / self-host: `gymkhana-cloud/docs/DOCUMENTATION_PROMPT_DEVELOPER.md`
 
 ---
@@ -36,11 +38,7 @@ Every guide must have clear **entry** and **exit** points for a named persona.
 
 ### Learning paths (hub)
 
-Defined in `cloud/src/data/docs/product-guides.ts` → `PERSONA_PATHS`:
-
-1. **First day** — getting-started → daily-operations → glossary  
-2. **Front desk** — getting-started → daily-operations → renewals-retention → faq  
-3. **Gym admin** — getting-started → configuration → renewals-retention → daily-operations → faq  
+Defined in `cloud/src/data/docs/product-guides.ts` → `PERSONA_PATHS` and rendered on `/docs` hub (`ProductDocsSection`).
 
 ### Per-guide header block
 
@@ -52,15 +50,15 @@ Place immediately after the H1:
 > **Exit:** [next guide when done]
 ```
 
-The website also renders `ProductGuideHeader` + `ProductGuideNav` from the manifest — **keep markdown blocks and `product-guides.ts` aligned**.
+Keep markdown blocks aligned with `product-guides.ts` (personas, prev/next, sidebar).
 
 ---
 
 ## Before writing
 
-1. **Read code from the product repo only** — `../product` or `vendor/product`. Never infer from cloud playground.
+1. **Read code from the product repo only** — `../product` or `vendor/product`.
 2. Run research checklist in `cloud/docs/internal/DOCUMENTATION_PROMPT_INTERNAL.md`.
-3. **Do not invent features.** Use **Admin only** / **Note** for WIP or OSS gaps.
+3. **Do not invent features.** Use **Note** / **Admin only** / **Warning** in blockquotes for callouts.
 4. Cross-check `product/docs/FEATURE_PARITY.md`.
 
 ---
@@ -73,59 +71,38 @@ The website also renders `ProductGuideHeader` + `ProductGuideNav` from the manif
 | **Gymkhana** only for `www.gymkhana.fit/docs` links | Gymkhana in simulated in-app labels |
 | ₹, IST, WhatsApp-first | Inngest, Prisma, file paths |
 
-Tone: clear, operational, plain English.
-
 ---
 
 ## Output location
 
-**Markdown:** `gymkhana-cloud/docs/product/`
+**Markdown:** `gymkhana-cloud/docs/product/*.md`
 
 **Website (update via `/update-docs`):**
 
-- `cloud/src/data/docs/product-guides.ts` — manifest, personas, prev/next
-- `cloud/src/components/docs/ProductGuideNav.tsx`
-- `cloud/src/components/developers/sections/ProductDocsSection.tsx`
+- `cloud/src/data/docs/product-guides.ts` — manifest, personas, prev/next, `DOC_SIDEBAR_SECTIONS`
+- `cloud/src/components/docs/DocsLayout.tsx` — Mintlify-style sidebar + ⌘K search
+- `cloud/src/components/developers/sections/ProductDocsSection.tsx` — hub cards
 - `cloud/public/docs/screenshots/*.png` — paired with `[[SCREENSHOT: caption]]`
 
-Use `[[SCREENSHOT: description]]` for UI steps. Slug → `public/docs/screenshots/<slug>.png`.
+Use `[[SCREENSHOT: description]]` for UI steps.
+
+Internal links: `/docs/guides/<slug>` (and `/docs/updates`, `/docs/whatsapp-lifecycle-templates`).
 
 Target: **8,000–15,000 words** total across guides.
 
 ---
 
-## Document structure
+## Formatting rules (renders as Mintlify-style callouts)
 
-### Part 1 — Getting started (`01-getting-started.md`)
-Entry for all personas. Login, session, navigation, permission matrix, assume-employee view.
-
-### Part 2 — Daily operations (`02-daily-operations.md`)
-Front-desk focus: Members, leads, payments, attendance, bills, tasks.
-
-### Part 3 — Renewals & retention (`03-renewals-retention.md`)
-Renewals, overdue, reminders, campaigns (segments), WA history.
-
-### Part 4 — Configuration (`04-configuration.md`)
-Admin only: team, session, notifications, plans, logs.
-
-### Part 5 — Glossary (`05-glossary.md`)
-Reference — link from any guide.
-
-### Part 6 — FAQ (`06-faq.md`)
-Exit point for all paths; 20+ Q&A.
-
-### WhatsApp templates (`whatsapp-lifecycle-templates.md`)
-Admin exit from configuration path.
-
----
-
-## Formatting rules
+| Intent | Markdown |
+|--------|----------|
+| Note | `> **Note:** …` |
+| Warning | `> **Warning:** …` |
+| Admin only | `> **Admin only:** …` |
 
 - H1/H2/H3 hierarchy; Purpose → Who → Steps → Tips → Mistakes per workflow
 - Tables for permissions and template placeholders
-- **Note**, **Admin only**, **Warning** callouts
 - Distinguish **automated** vs **manual** WhatsApp
-- Link exits with `/docs/guides/<slug>` paths
 
 ---
 
@@ -133,7 +110,6 @@ Admin exit from configuration path.
 
 - Never document unimplemented features as GA
 - Never document playground as production
-- Maintainer paths → `cloud/docs/internal/SOURCES_APPENDIX.md` only
 - After substantive edits, run **`/update-docs`** to sync site + open PR
 
 ---
@@ -142,7 +118,7 @@ Admin exit from configuration path.
 
 | Command | Action |
 |---------|--------|
-| `/doc-product` | Generate or refresh operator markdown only |
-| `/update-docs` | Markdown + manifest + hub + screenshots + PR + deploy checklist |
+| `/doc-product` | Generate or refresh operator markdown |
+| `/update-docs` | Markdown + manifest + hub + screenshots + PR |
 
 See [commands/doc-product.md](../commands/doc-product.md) and [commands/update-docs.md](../commands/update-docs.md).
