@@ -20,7 +20,7 @@ See [CONTRIBUTING.md § Security](https://github.com/gymkhana-fitness-360/gymkha
 ## WhatsApp
 
 - **Meta Cloud Business API (WABA) only** in product UI and docs
-- No unofficial / OpenWA tooling references in user-facing copy
+- No unofficial / Meta Cloud API tooling references in user-facing copy
 
 ## Auth
 

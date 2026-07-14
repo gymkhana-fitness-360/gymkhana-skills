@@ -1,8 +1,10 @@
-# `/update-docs` — sync operator docs to Mintlify
+# `/update-docs` — sync operator docs to the public site
 
-End-to-end workflow: research product code → update MDX → sync `docs.json` → open PR → deploy on merge.
+End-to-end workflow: research product code → update markdown → wire website → open PR → deploy on merge.
 
 **Skills used:** `doc-product` (content) + `doc-internal` (routing, parity, appendix)
+
+The docs portal uses **custom Next.js** with Mintlify-*style* UI (sidebar, ⌘K search, callouts) — **not** the Mintlify SaaS platform.
 
 ---
 
@@ -11,13 +13,11 @@ End-to-end workflow: research product code → update MDX → sync `docs.json` �
 - New dashboard features shipped in `product/`
 - Operator guides are stale vs production UI
 - Persona paths or guide navigation need updating
-- Screenshots need adding under `images/docs/screenshots/`
+- Screenshots need adding under `public/docs/screenshots/`
 
 ---
 
 ## Step 1 — Research (product repo)
-
-From workspace root, read **`product/`** only:
 
 ```bash
 find product/src/app/dashboard -name 'page.tsx' | sort
@@ -25,28 +25,16 @@ cat product/src/components/app-sidebar.tsx
 cat product/docs/FEATURE_PARITY.md
 ```
 
-Follow the full checklist in `cloud/docs/internal/DOCUMENTATION_PROMPT_INTERNAL.md`.
+Follow `cloud/docs/internal/DOCUMENTATION_PROMPT_INTERNAL.md`.
 
 ---
 
-## Step 2 — Update operator content (cloud)
+## Step 2 — Update operator markdown (cloud)
 
-### Option A — Edit MDX directly
+Edit **`cloud/docs/product/`**:
 
-Edit **`cloud/product-docs/*.mdx`** with Mintlify components (see `doc-product/SKILL.md` cheat sheet).
-
-### Option B — Edit legacy markdown then migrate
-
-1. Edit **`cloud/docs/product/*.md`**
-2. Run migration:
-
-```bash
-cd cloud
-node scripts/migrate-product-docs-to-mdx.mjs
-```
-
-| Legacy file | Mintlify slug |
-|-------------|---------------|
+| File | Slug |
+|------|------|
 | `01-getting-started.md` | `getting-started` |
 | `02-daily-operations.md` | `daily-operations` |
 | `03-renewals-retention.md` | `renewals-retention` |
@@ -57,131 +45,66 @@ node scripts/migrate-product-docs-to-mdx.mjs
 
 ### Required structure per guide
 
-1. **Frontmatter:** `title`, `description`
-2. **Persona `<Info>` block** at top of body
-3. **`<Frame>`** for UI screenshots
-4. **Internal links:** `/docs/<slug>` (flat paths)
+1. Persona blockquote after H1 (`> **Persona:**` / **Entry** / **Exit**)
+2. `**Note:**` / `**Warning:**` / `**Admin only:**` blockquotes for callouts
+3. `[[SCREENSHOT: caption]]` for UI steps
+4. Internal links: `/docs/guides/<slug>`
 
 ---
 
-## Step 3 — Sync Mintlify config (cloud)
+## Step 3 — Update website wiring (cloud)
 
 | File | Purpose |
 |------|---------|
-| `docs.json` | **Canonical manifest** — navigation groups, redirects, branding, navbar |
-| `product-docs/index.mdx` | Hub — persona Cards + topic grid |
-| `product-docs/whats-new.mdx` | Changelog from `src/data/releases/releases.ts` |
+| `src/data/docs/product-guides.ts` | Manifest — slugs, personas, prev/next, `DOC_SIDEBAR_SECTIONS` |
+| `src/components/docs/DocsLayout.tsx` | Mintlify-style shell + product ⌘K search |
+| `src/components/developers/sections/ProductDocsSection.tsx` | Hub — persona paths |
+| `src/app/docs/guides/[slug]/page.tsx` | Static guide routes |
 
-### Navigation groups (in `docs.json`)
+After editing guides or adding sections:
 
-- **Overview** → `product-docs/index`
-- **Guides** → getting-started, daily-operations, renewals-retention, configuration
-- **Reference** → glossary, faq, whatsapp-lifecycle-templates
-- **Product** → whats-new
-
-### Redirects (in `docs.json`)
-
-Keep legacy URL support:
-
-- `/docs/guides/:slug` → `/docs/:slug`
-- `/docs/updates` → `/docs/whats-new`
-
-When adding a new guide, update `docs.json` navigation **and** hub Cards in `index.mdx`.
+```bash
+cd cloud
+npm run build:product-search-index   # product docs ⌘K index
+npm run build:search-index           # if developer sections changed
+npm run sync:releases                # if product/docs/releases.json changed
+```
 
 ---
 
 ## Step 4 — Screenshots
 
-1. Grep MDX for `<Frame` placeholders
-2. Add PNGs to `cloud/images/docs/screenshots/<slug>.png`
-3. Also keep copies in `cloud/public/docs/screenshots/` if needed for legacy references
-4. List any missing screenshots in the PR description
+PNG → `cloud/public/docs/screenshots/<slug>.png`
 
 ---
 
-## Step 5 — Developers search index
-
-When adding new developer portal sections:
-
-```bash
-cd cloud
-npm run build:search-index
-```
-
-After updating `product/docs/releases.json`:
-
-```bash
-cd cloud
-npm run sync:releases
-```
-
----
-
-## Step 6 — Internal + product sync
+## Step 5 — Internal + product sync
 
 | Repo | File | When |
 |------|------|------|
-| cloud | `docs/internal/SOURCES_APPENDIX.md` | New code paths referenced |
-| product | `docs/FEATURE_PARITY.md` | New GA features documented |
-| cloud | `product-docs/whats-new.mdx` | User-facing release notes (run `npm run sync:releases`) |
-| product | `docs/releases.json` | Structured manifest — source for portal + GitHub release validation |
+| cloud | `docs/internal/SOURCES_APPENDIX.md` | New code paths |
+| product | `docs/FEATURE_PARITY.md` | New GA features |
+| product | `docs/releases.json` | Release manifest → `npm run sync:releases` in cloud |
 
 ---
 
-## Step 7 — Branch and PR (cloud)
+## Step 6 — PR and deploy
 
-```bash
-cd cloud
-git checkout -b docs/update-docs-$(date +%Y%m%d)
-git add docs.json product-docs/ docs/product/ images/docs/screenshots/ docs/MINTLIFY_SETUP.md
-git commit -m "$(cat <<'EOF'
-docs: sync operator guides to Mintlify MDX
+Merge to `main` → Vercel deploys `www.gymkhana.fit`.
 
-EOF
-)"
-git push -u origin HEAD
-gh pr create --title "docs: operator guide sync (Mintlify)" --body "$(cat <<'EOF'
-## Summary
-- Persona-based entry/exit in operator MDX
-- Sync docs.json navigation and redirects
-- Screenshots: [list added or TODO]
-
-## Test plan
-- [ ] Mintlify preview deploy green
-- [ ] /docs hub shows three learning paths
-- [ ] /docs/guides/getting-started redirects to /docs/getting-started
-- [ ] /docs/architecture still served by Next.js
-- [ ] /developers ⌘K search works
-
-EOF
-)"
-```
-
----
-
-## Step 8 — Deploy
-
-1. Merge cloud PR to `main`
-2. Verify Mintlify dashboard deploy (see `cloud/docs/MINTLIFY_SETUP.md`)
-3. Confirm `vercel.json` subdomain matches Mintlify project
+Verify:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}' https://www.gymkhana.fit/docs
-curl -s -o /dev/null -w '%{http_code}' https://www.gymkhana.fit/docs/getting-started
+curl -s -o /dev/null -w '%{http_code}' https://www.gymkhana.fit/docs/guides/getting-started
 ```
 
-Local preview:
-
-```bash
-cd cloud && npm run docs:dev    # Mintlify product docs
-cd cloud && npm run dev         # /developers + /docs/architecture
-```
+Local: `cd cloud && npm run dev` (:3001)
 
 ---
 
 ## What NOT to publish
 
 - `cloud/docs/internal/*`
-- File paths, env vars, Inngest/Prisma jargon in operator copy
-- Playground-only flows as production workflows
-- WIP integrator APIs in operator sidebar — `/developers` only when GA
+- Env vars, Inngest/Prisma jargon in operator copy
+- WIP integrator APIs in operator sidebar
